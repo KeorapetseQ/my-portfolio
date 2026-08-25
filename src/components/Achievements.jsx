@@ -29,6 +29,11 @@ const certifications = [
     title: "AI for Business Professionals",
     category: "Artificial Intelligence",
   },
+   {
+    organisation: "DataCamp",
+    title: "working with OpenAI API",
+    category: "Artificial Intelligence",
+  },
 ];
 
 function Achievements() {
