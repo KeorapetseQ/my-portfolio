@@ -88,7 +88,7 @@ function Achievements() {
 
           <p className="award-description">
             Recognised with three Dean's Awards for academic
-            achievement at university.
+            academic excellence.
           </p>
         </div>
       </div>
