@@ -84,7 +84,7 @@ function Achievements() {
             Botho University
           </p>
 
-          <h3>Dean's Award</h3>
+          <h3>Dean's Awardee</h3>
 
           <p className="award-description">
             Recognised with three Dean's Awards for academic
