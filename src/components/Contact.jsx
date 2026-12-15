@@ -1,26 +1,37 @@
+import { profile } from "../data/profile";
+
 function Contact() {
   return (
     <section id="contact" className="section contact">
-      <p className="section-label">06 — CONTACT</p>
+      <p className="section-label reveal">06 — Contact</p>
 
       <div className="contact-content">
-        <h2>
+        <h2 className="reveal">
           Let's build
           <br />
-          something.
+          <span className="gradient-text">something.</span>
         </h2>
 
-        <p>
-          I'm always interested in learning, collaborating, building
-          projects, and connecting with people in technology.
+        <p className="reveal">
+          I'm open to internships, collaborations and conversations with
+          people in tech. My inbox is always open.
         </p>
 
-        <a
-          href="mailto:tlhohonolofatsok.qoane@gmail.com"
-          className="contact-email"
-        >
-          tlhohonolofatsok.qoane@gmail.com →
+        <a href={`mailto:${profile.email}`} className="contact-email reveal">
+          {profile.email} <span>→</span>
         </a>
+
+        <div className="contact-links reveal">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="btn secondary">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn secondary">
+            LinkedIn
+          </a>
+          <a href={profile.cvFile} download className="btn primary">
+            Download CV ↓
+          </a>
+        </div>
       </div>
     </section>
   );

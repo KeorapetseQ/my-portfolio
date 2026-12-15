@@ -1,145 +1,146 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
+import { profile } from "./data/profile";
+import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Achievements from "./components/Achievements";
 import Journey from "./components/Journey";
 import Contact from "./components/Contact";
+import CV from "./components/CV";
+import ThemeToggle from "./components/ThemeToggle";
+import useReveal from "./hooks/useReveal";
+
+const links = ["about", "skills", "projects", "achievements", "contact"];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [view, setView] = useState(() =>
+    window.location.hash === "#cv" ? "cv" : "portfolio"
+  );
+  const [scrolled, setScrolled] = useState(false);
+
+  useReveal(view);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const switchView = (next) => {
+    setView(next);
+    setMenuOpen(false);
+    history.replaceState(null, "", next === "cv" ? "#cv" : "#home");
+    window.scrollTo({ top: 0 });
+  };
+
+  const goTo = (id) => {
+    setMenuOpen(false);
+    if (view !== "portfolio") {
+      setView("portfolio");
+      requestAnimationFrame(() =>
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+      );
+    }
+  };
 
   return (
     <>
-      <nav className="navbar">
-        <div className="logo">TQ.</div>
+      <div className="bg-grid" aria-hidden="true" />
+      <div className="bg-glow" aria-hidden="true" />
 
-        <button
-          className={`menu-button ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
+        <a href="#home" className="logo" onClick={() => goTo("home")}>
+          {profile.initials}
+          <span>.</span>
+        </a>
 
-        <div className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
-          <a href="#home" onClick={() => setMenuOpen(false)}>
-            Home
+        <nav className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
+          {links.map((id) => (
+            <a key={id} href={`#${id}`} onClick={() => goTo(id)}>
+              {id}
+            </a>
+          ))}
+          <a href={profile.cvFile} download className="nav-download">
+            Download CV ↓
           </a>
+        </nav>
 
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
+        <div className="nav-actions">
+          <div className="view-toggle" role="tablist" aria-label="Choose view">
+            <span
+              className="view-toggle-pill"
+              style={{ transform: view === "cv" ? "translateX(100%)" : "none" }}
+            />
+            <button
+              role="tab"
+              aria-selected={view === "portfolio"}
+              onClick={() => switchView("portfolio")}
+            >
+              Portfolio
+            </button>
+            <button
+              role="tab"
+              aria-selected={view === "cv"}
+              onClick={() => switchView("cv")}
+            >
+              CV
+            </button>
+          </div>
+
+          <ThemeToggle />
+
+          <button
+            className={`menu-button ${menuOpen ? "open" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </header>
+
+      <main key={view} className="view-fade">
+        {view === "portfolio" ? (
+          <>
+            <Hero onOpenCV={() => switchView("cv")} />
+            <Marquee />
+            <About />
+            <Skills />
+            <Projects />
+            <Achievements />
+            <Journey />
+            <Contact />
+          </>
+        ) : (
+          <CV onBack={() => switchView("portfolio")} />
+        )}
+      </main>
+
+      <footer className="footer">
+        <p>
+          © {new Date().getFullYear()} {profile.name} · Built with React & Vite
+        </p>
+        <div>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
           </a>
-
-          <a href="#skills" onClick={() => setMenuOpen(false)}>
-            Skills
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
           </a>
-
-          <a href="#projects" onClick={() => setMenuOpen(false)}>
-            Projects
-          </a>
-
-          <a href="#achievements" onClick={() => setMenuOpen(false)}>
-            Achievements
-          </a>
-
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            Contact
+          <a href={profile.cvFile} download>
+            CV
           </a>
         </div>
-
-    
-      </nav>
-
-    <section id="home" className="hero">
-
-  <div className="hero-content">
-
-    <div className="status">
-      <span className="status-dot"></span>
-      OPEN TO LEARNING & BUILDING
-    </div>
-
-    <p className="hero-small">
-      HELLO, I'M
-    </p>
-
-    <h1>
-      Tlhohonolofatso
-      <br />
-      Qoane.
-    </h1>
-
-    <h2>
-      Aspiring Network Engineer
-      <br />
-      & Software Developer
-    </h2>
-
-    <p className="hero-description">
-      I build, learn, and experiment with technology
-      while developing my skills in software engineering,
-      networking, and web development.
-    </p>
-
-    <div className="hero-buttons">
-      <a href="#projects" className="btn primary">
-        View My Work
-      </a>
-
-      <a
-        href="https://github.com/KeorapetseQ"
-        target="_blank"
-        rel="noreferrer"
-        className="btn secondary"
-      >
-        GitHub
-      </a>
-    </div>
-
-  </div>
-
-  <div className="hero-photo">
-    <img
-      src="/profile.jpeg"
-      alt="Tlhohonolofatso Qoane"
-    />
-  </div>
-
-  <div className="scroll-indicator">
-    <span>SCROLL TO EXPLORE</span>
-    <div className="scroll-line"></div>
-  </div>
-
-</section>
-
-      <About />
-      <Skills />
-      <Projects />
-      <Achievements />
-      <Journey />
-      <Contact />
-      <footer className="footer">
-  <p>© 2026 Tlhohonolofatso Qoane</p>
-
-  <div>
-    <a href="https://github.com/" target="_blank" rel="noreferrer">
-      GitHub
-    </a>
-
-   <a
-  href="https://www.linkedin.com/in/tlhohonolofatso-k-qoane-380563352/"
-  target="_blank"
-  rel="noreferrer"
->
-  LinkedIn
-</a>
-  </div>
-</footer>
+      </footer>
     </>
   );
 }

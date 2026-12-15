@@ -1,37 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="google-site-verification"
       content="isy0DpJP1_Z8hhameSh812u5-PtZNjTZ6ELfy2_oc2E"
     />
 
-    <meta charset="UTF-8" />
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
+    <title>Tlhohonolofatso Qoane | Full-Stack Developer</title>
 
     <meta
       name="description"
-      content="Portfolio of Tlhohonolofatso Qoane — Computing student, software developer, and aspiring network engineer."
+      content="Portfolio of Tlhohonolofatso Qoane — full-stack developer, aspiring network engineer and Computing student at Botho University. Builder of Khanya."
     />
-
     <meta
       name="keywords"
-      content="Tlhohonolofatso Qoane, software developer, network engineer, React, Java, networking, portfolio"
+      content="Tlhohonolofatso Qoane, full-stack developer, network engineer, Next.js, React, TypeScript, Java, Khanya, portfolio"
     />
-
     <meta name="author" content="Tlhohonolofatso Qoane" />
 
-    <title>Tlhohonolofatso Qoane | Developer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tlhohonolofatso Qoane | Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack developer & aspiring network engineer. Builder of Khanya."
+    />
+    <meta property="og:url" content="https://tlhohonolofatso-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://tlhohonolofatso-portfolio.vercel.app/profile.jpeg" />
+    <meta name="twitter:card" content="summary" />
 
-  
-</head>
-
+    <!-- Apply saved theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

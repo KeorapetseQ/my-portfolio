@@ -1,60 +1,62 @@
-const projects = [
-  {
-  number: "01",
-  title: "Leseli",
-  subtitle: "Higher-Education Guidance Platform",
-  description:
-    "A web platform designed to help Basotho students navigate higher-education opportunities after LGCSE. Leseli brings programme eligibility, APS calculations, institutions, scholarships, and career guidance into one place.",
-  technologies: [
-    "TypeScript",
-    "JavaScript",
-    "Next.js",
-    "HTML",
-    "CSS",
-  ],
-  github: "#",
-  demo: "#",
-  featured: true,
-},
-
-
-
-
-  {
-    number: "02",
-    title: "Java Forge",
-    subtitle: "Java Programming Exercises",
-    description:
-      "A collection of Java exercises and projects documenting my journey as I strengthen my programming fundamentals.",
-    technologies: ["Java", "OOP", "Git", "GitHub"],
-    github: "#",
-    demo: "#",
-    featured: false
-  }
-];
+import { projects } from "../data/profile";
+import spotlight from "../hooks/useSpotlight";
 
 function Projects() {
   return (
-    <section id="projects" className="section projects">
-      <p className="section-label">03 — PROJECTS</p>
+    <section id="projects" className="section">
+      <p className="section-label reveal">03 — Projects</p>
 
-      <div className="projects-list">
+      <div className="section-heading reveal">
+        <h2>
+          Selected <span className="gradient-text">work.</span>
+        </h2>
+        <p>Things I've built and shipped, pulled straight from my GitHub.</p>
+      </div>
+
+      <div className="projects-grid">
         {projects.map((project) => (
-          <article className="project-card" key={project.number}>
-            <div className="project-number">{project.number}</div>
+          <article
+            key={project.number}
+            className={`card project-card reveal ${project.featured ? "featured" : ""}`}
+            onMouseMove={spotlight}
+          >
+            <div className="card-top">
+              <span className="mono">{project.number}</span>
+              <span className={`status-badge ${project.status === "Live" ? "live" : ""}`}>
+                {project.status === "Live" && <span className="status-dot" />}
+                {project.status}
+              </span>
+            </div>
 
-            <div className="project-info">
-              <h2>{project.title}</h2>
+            <div className="project-body">
+              <p className="project-subtitle">{project.subtitle}</p>
+              <h3>{project.title}</h3>
+              <p className="project-description">{project.description}</p>
 
-              <p>{project.description}</p>
+              {project.featured && project.highlights && (
+                <ul className="project-highlights">
+                  {project.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
 
-              <div className="project-technologies">
-                {project.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
+              <div className="tags">
+                {project.technologies.map((tech) => (
+                  <span key={tech}>{tech}</span>
                 ))}
               </div>
+            </div>
 
-              <a href={project.link}>View Project →</a>
+            <div className="project-links">
+              {project.demo && (
+                <a href={project.demo} target="_blank" rel="noreferrer" className="btn primary small">
+                  Live demo ↗
+                </a>
+              )}
+              <a href={project.github} target="_blank" rel="noreferrer" className="btn secondary small">
+                Source code
+              </a>
             </div>
           </article>
         ))}
