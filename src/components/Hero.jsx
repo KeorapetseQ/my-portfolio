@@ -27,6 +27,31 @@ function useTypedRoles(roles) {
   return text;
 }
 
+// 3D tilt + moving sheen on the hero photo (mouse / trackpad only).
+const canTilt = () =>
+  window.matchMedia("(pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function tilt(event) {
+  if (!canTilt()) return;
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width; // 0..1
+  const y = (event.clientY - rect.top) / rect.height;
+  el.style.setProperty("--ry", `${(x - 0.5) * 14}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y) * 14}deg`);
+  el.style.setProperty("--sx", `${x * 100}%`);
+  el.style.setProperty("--sy", `${y * 100}%`);
+  el.classList.add("tilting");
+}
+
+function resetTilt(event) {
+  const el = event.currentTarget;
+  el.style.setProperty("--rx", "0deg");
+  el.style.setProperty("--ry", "0deg");
+  el.classList.remove("tilting");
+}
+
 function Hero({ onOpenCV }) {
   const role = useTypedRoles(profile.roles);
 
@@ -67,10 +92,25 @@ function Hero({ onOpenCV }) {
         </div>
       </div>
 
-      <div className="hero-visual reveal">
-        <div className="photo-frame">
-          <div className="photo-ring" aria-hidden="true" />
-          <img src={profile.photo} alt={profile.name} />
+      <div
+        className="hero-visual reveal"
+        onMouseMove={tilt}
+        onMouseLeave={resetTilt}
+      >
+        <div className="photo-halo" aria-hidden="true" />
+        <div className="photo-orbit orbit-1" aria-hidden="true"><span /></div>
+        <div className="photo-orbit orbit-2" aria-hidden="true"><span /></div>
+
+        <div className="photo-float">
+          <div className="photo-tilt">
+            <div className="photo-frame">
+              <div className="photo-ring" aria-hidden="true" />
+              <div className="photo-mask">
+                <img src={profile.photo} alt={profile.name} />
+                <div className="photo-shine" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="floating-chip chip-bottom">
