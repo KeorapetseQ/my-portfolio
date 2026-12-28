@@ -54,9 +54,11 @@ function Projects() {
                   Live demo ↗
                 </a>
               )}
-              <a href={project.github} target="_blank" rel="noreferrer" className="btn secondary small">
-                Source code
-              </a>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noreferrer" className="btn secondary small">
+                  Source code
+                </a>
+              )}
             </div>
           </article>
         ))}

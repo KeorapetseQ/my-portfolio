@@ -73,14 +73,6 @@ function Hero({ onOpenCV }) {
           <img src={profile.photo} alt={profile.name} />
         </div>
 
-        <a
-          className="floating-chip chip-top"
-          href="https://khanya-nu.vercel.app"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span className="chip-dot" /> Now shipping: <strong>Khanya</strong>
-        </a>
         <div className="floating-chip chip-bottom">
           🏆 3× Dean's Awardee
         </div>

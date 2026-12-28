@@ -85,7 +85,7 @@ const html = `<!doctype html>
           ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`
           : `<p>${esc(p.description)}</p>`
       }
-      <p class="links">${p.demo ? `${link(p.demo)} · ` : ""}${link(p.github)}</p>
+      <p class="links">${[p.demo, p.github].filter(Boolean).map((u) => link(u)).join(" · ")}</p>
     </div>`
       )
       .join("")}

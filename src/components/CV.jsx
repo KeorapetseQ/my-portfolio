@@ -65,8 +65,7 @@ function CV({ onBack }) {
                     <p>{p.description}</p>
                   )}
                   <p className="cv-link">
-                    {p.demo && <>{strip(p.demo)} · </>}
-                    {strip(p.github)}
+                    {[p.demo, p.github].filter(Boolean).map(strip).join(" · ")}
                   </p>
                 </div>
               ))}

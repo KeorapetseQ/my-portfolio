@@ -591,10 +591,6 @@ h1, h2, h3 {
   animation: float 6s ease-in-out infinite;
 }
 
-.chip-top {
-  top: 14%;
-  left: -18%;
-}
 
 .chip-bottom {
   bottom: 10%;
@@ -602,12 +598,6 @@ h1, h2, h3 {
   animation-delay: -3s;
 }
 
-.chip-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-}
 
 @keyframes float {
   50% { transform: translateY(-10px); }
@@ -1193,7 +1183,6 @@ h1, h2, h3 {
     width: min(70%, 320px);
   }
 
-  .chip-top { left: -25%; }
 
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1271,7 +1260,6 @@ h1, h2, h3 {
   .project-card.featured,
   .journey-content { padding: 26px; }
 
-  .chip-top { left: -10%; top: 4%; }
   .chip-bottom { right: -6%; }
 
   .award-number { font-size: 100px; }

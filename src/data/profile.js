@@ -16,7 +16,7 @@ export const profile = {
   tagline:
     "I build useful products for real people — from AI-powered web apps to Java desktop systems — while learning the networks that power them.",
   summary:
-    "Computing student at Botho University and three-time Dean's Awardee with hands-on experience shipping full-stack web applications. Built and deployed Khanya, a Next.js + TypeScript platform with an AI advisor that helps LGCSE students in Lesotho find courses and bursaries they qualify for. Comfortable across TypeScript, React, Java and SQL, with a growing foundation in Cisco networking, Linux and cybersecurity.",
+    "Computing student at Botho University and three-time Dean's Awardee with hands-on experience shipping full-stack web applications. Built and deployed two live products: Khanya, a Next.js + TypeScript platform with an AI advisor that helps LGCSE students in Lesotho find courses and bursaries they qualify for, and The Academic Elite, a savings and lending platform for a members' society. Comfortable across TypeScript, React, Java and SQL, with a growing foundation in Cisco networking, Linux and cybersecurity.",
   email: "tlhohonolofatsok.qoane@gmail.com",
   website: "https://tlhohonolofatso-portfolio.vercel.app",
   github: "https://github.com/KeorapetseQ",
@@ -28,7 +28,7 @@ export const profile = {
 
 export const about = [
   "I'm a Computing student who likes turning classroom ideas into things people can actually use. My work sits where software meets infrastructure: I write the app, and I want to understand the network it runs on.",
-  "Lately I've been building Khanya, a mobile-first platform that helps Basotho students find the courses and bursaries they qualify for, complete with an AI advisor. Alongside it I'm building InMode, a smart workspace, and sharpening my Java with desktop systems backed by MySQL.",
+  "Lately I've been building Khanya, a mobile-first platform that helps Basotho students find the courses and bursaries they qualify for, complete with an AI advisor. I also built The Academic Elite, a savings and lending platform for a members' society, and I keep sharpening my Java with desktop systems backed by MySQL.",
   "My goal is to become a versatile engineer who is equally at home in a codebase, a terminal, and a rack of Cisco gear.",
 ];
 
@@ -36,7 +36,7 @@ export const stats = [
   { value: "3×", label: "Dean's Awards" },
   { value: "7", label: "Certifications" },
   { value: "5+", label: "Projects built" },
-  { value: "1", label: "Live product" },
+  { value: "2", label: "Live products" },
 ];
 
 export const projects = [
@@ -47,8 +47,9 @@ export const projects = [
     description:
       "Khanya (\"light\" in Sesotho) helps LGCSE students find the universities, colleges, courses and scholarships they qualify for. Students enter their grades and get every eligible course, a top-5 best fit, \"almost eligible\" courses with the missing grade, bursary matching, a what-if grade simulator, key-date calendar reminders and a personal AI Advisor.",
     highlights: [
+      "Entry requirements taken from official institution prospectuses, incl. NUL 2027/2028",
       "Pure-function eligibility & ranking engine with unit tests (Vitest)",
-      "AI Advisor via Gemini or Claude, called from a server route to keep keys secret",
+      "AI Advisor on every page via Gemini or Claude, called from a server route to keep keys secret",
       "Mobile-first UI with Framer Motion animations",
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Gemini / Claude API", "Vitest"],
@@ -59,17 +60,18 @@ export const projects = [
   },
   {
     number: "02",
-    title: "InMode",
-    subtitle: "Smart workspace with an AI assistant",
+    title: "The Academic Elite",
+    subtitle: "Savings & lending platform for a members' society",
     description:
-      "A full-stack productivity platform combining tasks, notes, productivity tracking and an AI assistant in one dark, minimal workspace. Each user gets an isolated, authenticated workspace backed by Supabase.",
+      "A web platform for a Lesotho savings society where members contribute monthly, the pot rotates to one member each month, the shared fund lends at interest, and savings and profit are shared every December. Built around trust: every action is approved, receipted and permanently recorded.",
     highlights: [
-      "Auth, protected routes and per-user data isolation with Supabase (PostgreSQL)",
-      "Dashboard with productivity stats, streaks and charts",
+      "Member registration with approval by existing members, sign-in and password reset",
+      "Numbered PDF receipts emailed for every transaction",
+      "Records that can't be changed, with members' details kept private",
     ],
-    technologies: ["React", "TypeScript", "TanStack Start", "Supabase", "PostgreSQL", "Tailwind CSS", "Zod"],
-    github: "https://github.com/KeorapetseQ/inmode",
-    status: "In development",
+    technologies: ["Next.js", "Authentication", "PDF generation", "Email"],
+    demo: "https://academic-elite.vercel.app",
+    status: "Live",
   },
   {
     number: "03",
