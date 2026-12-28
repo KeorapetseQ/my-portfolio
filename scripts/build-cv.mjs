@@ -38,8 +38,8 @@ const html = `<!doctype html>
   body { font-family: "DM Sans", Arial, sans-serif; color: #18181b; font-size: 9.6pt; line-height: 1.45; }
   a { color: inherit; text-decoration: none; }
   .page { display: grid; grid-template-columns: 1fr 66mm; min-height: 297mm; }
-  .main { padding: 12mm 9mm 10mm 13mm; }
-  .side { background: #f4f2fb; padding: 12mm 10mm 8mm 9mm; }
+  .main { padding: 10mm 9mm 4mm 13mm; }
+  .side { background: #f4f2fb; padding: 10mm 10mm 4mm 9mm; }
   h1 { font-family: "Space Grotesk", sans-serif; font-size: 28pt; letter-spacing: -0.04em; line-height: 1; }
   .title { color: #6d28d9; font-weight: 500; font-size: 11pt; margin: 6px 0 12px; }
   .bar { height: 3px; width: 40mm; background: linear-gradient(90deg, #65a30d, #0d9488, #7c3aed); border-radius: 2px; margin-bottom: 14px; }
@@ -82,7 +82,7 @@ const html = `<!doctype html>
       <p class="sub">${esc(p.subtitle)} · ${esc(p.technologies.join(", "))}</p>
       ${
         p.highlights
-          ? `<ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`
+          ? `<ul>${p.highlights.slice(0, 2).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`
           : `<p>${esc(p.description)}</p>`
       }
       <p class="links">${[p.demo, p.github].filter(Boolean).map((u) => link(u)).join(" · ")}</p>

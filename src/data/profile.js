@@ -16,7 +16,7 @@ export const profile = {
   tagline:
     "I build useful products for real people — from AI-powered web apps to Java desktop systems — while learning the networks that power them.",
   summary:
-    "Computing student at Botho University and three-time Dean's Awardee with hands-on experience shipping full-stack web applications. Built and deployed two live products: Khanya, a Next.js + TypeScript platform with an AI advisor that helps LGCSE students in Lesotho find courses and bursaries they qualify for, and The Academic Elite, a team-built savings and lending platform where I built the backend and moved the project from ASP.NET to Next.js and PostgreSQL. Comfortable across TypeScript, React, Java and SQL, with a growing foundation in Cisco networking, Linux and cybersecurity.",
+    "Computing student at Botho University and three-time Dean's Awardee who builds and ships full-stack web apps. Built Khanya, a live AI-powered course and bursary finder for Lesotho students, and Bokamoso, a study-squad app; built the backend of the team project The Academic Elite. Works across TypeScript, React, Next.js, Java and SQL, with a growing foundation in Cisco networking and Linux.",
   email: "tlhohonolofatsok.qoane@gmail.com",
   website: "https://tlhohonolofatso-portfolio.vercel.app",
   github: "https://github.com/KeorapetseQ",
@@ -28,14 +28,14 @@ export const profile = {
 
 export const about = [
   "I'm a Computing student who likes turning classroom ideas into things people can actually use. My work sits where software meets infrastructure: I write the app, and I want to understand the network it runs on.",
-  "Lately I've been building Khanya, a mobile-first platform that helps Basotho students find the courses and bursaries they qualify for, complete with an AI advisor. I also built the backend of The Academic Elite, a team-built savings and lending platform, moving it from ASP.NET to Next.js and PostgreSQL, and I keep sharpening my Java with desktop systems backed by MySQL.",
+  "Lately I've been building Khanya, a mobile-first platform that helps Basotho students find the courses and bursaries they qualify for, complete with an AI advisor. I also built the backend of The Academic Elite, a team-built savings and lending platform, moving it from ASP.NET to Next.js and PostgreSQL, and Bokamoso, a study-squad app with streaks, realtime chat and an AI study buddy. I keep sharpening my Java with desktop systems backed by MySQL.",
   "My goal is to become a versatile engineer who is equally at home in a codebase, a terminal, and a rack of Cisco gear.",
 ];
 
 export const stats = [
   { value: "3×", label: "Dean's Awards" },
   { value: "7", label: "Certifications" },
-  { value: "5+", label: "Projects built" },
+  { value: "6+", label: "Projects built" },
   { value: "2", label: "Live products" },
 ];
 
@@ -74,6 +74,21 @@ export const projects = [
   },
   {
     number: "03",
+    title: "Bokamoso",
+    subtitle: "Study squads, streaks & study rooms",
+    description:
+      "Bokamoso (\"the future\" in Setswana) is a mobile-first web app where students study together in squads: they check in every day, keep personal and squad streaks alive, nudge each other, and meet in Google Meet study rooms with a shared Pomodoro timer and an AI study buddy.",
+    highlights: [
+      "Squads with daily check-ins, streaks, nudges, badges, weekly recap and leaderboard",
+      "Realtime squad chat and shared study timer (Supabase Realtime)",
+      "Gemini study buddy with file uploads; push reminders via Web Push and pg_cron",
+      "Installable PWA, tested with Vitest and Playwright end-to-end",
+    ],
+    technologies: ["Next.js 16", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "PostgreSQL", "Gemini API", "Web Push", "PWA", "Playwright"],
+    status: "Private",
+  },
+  {
+    number: "04",
     title: "Insurance Management System",
     subtitle: "Java Swing desktop app with MySQL",
     description:
@@ -88,17 +103,17 @@ export const projects = [
     status: "Completed",
   },
   {
-    number: "04",
+    number: "05",
     title: "Networking Labs",
     subtitle: "Cisco Packet Tracer lab work",
     description:
-      "Hands-on Cisco labs covering initial router configuration, connecting routers to LANs, basic switch and end-device configuration, implementing connectivity and troubleshooting default-gateway issues.",
+      "Hands-on Cisco labs: router and switch setup, connecting LANs, and troubleshooting default-gateway issues.",
     technologies: ["Cisco IOS", "Packet Tracer", "Routing", "Switching", "IPv4"],
     github: "https://github.com/KeorapetseQ/Networking-Labs",
     status: "Ongoing",
   },
   {
-    number: "05",
+    number: "06",
     title: "Java Forge",
     subtitle: "Object-oriented programming exercises",
     description:
@@ -113,18 +128,18 @@ export const skills = [
   {
     title: "Languages",
     description: "What I use to solve problems and build software.",
-    items: ["TypeScript", "JavaScript", "Java", "SQL", "C++", "HTML", "CSS"],
+    items: ["TypeScript", "JavaScript", "Java", "Python", "SQL", "PL/pgSQL", "C++", "HTML", "CSS", "Shell"],
   },
   {
-    title: "Frontend",
+    title: "Frontend & UI",
     description: "Responsive, modern and accessible interfaces.",
-    items: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Radix UI", "TanStack"],
+    items: ["React", "Next.js", "Vite", "Tailwind CSS", "shadcn/ui", "Radix UI", "Framer Motion", "TanStack", "PWA", "Java Swing"],
     featured: true,
   },
   {
     title: "Backend & Data",
-    description: "APIs, databases and the data behind the UI.",
-    items: ["Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Better Auth", "Supabase", "MySQL", "Oracle", "JDBC"],
+    description: "APIs, databases, auth and the data behind the UI.",
+    items: ["Node.js", "Express", "Supabase", "PostgreSQL", "Drizzle ORM", "Better Auth", "Zod", "MySQL", "Oracle", "JDBC"],
   },
   {
     title: "AI Integration",
@@ -137,15 +152,15 @@ export const skills = [
     items: ["Cisco IOS", "Packet Tracer", "Routing & Switching", "Linux", "Cybersecurity basics"],
   },
   {
-    title: "Tools",
+    title: "Tools & Testing",
     description: "Version control, testing, deployment and design.",
-    items: ["Git", "GitHub", "GitHub Actions", "Vercel", "Vitest", "VS Code", "NetBeans", "Figma"],
+    items: ["Git", "GitHub", "GitHub Actions", "Vercel", "Vitest", "Playwright", "Web Push", "VS Code", "NetBeans", "Figma"],
   },
 ];
 
 export const marquee = [
-  "TypeScript", "Next.js", "React", "Java", "Supabase", "PostgreSQL", "MySQL",
-  "Tailwind", "Cisco", "Linux", "Claude API", "Gemini", "Vercel", "Git",
+  "TypeScript", "Next.js", "React", "Java", "Python", "Supabase", "PostgreSQL",
+  "Drizzle", "Tailwind", "shadcn/ui", "Cisco", "Linux", "Claude API", "Gemini", "Playwright", "Vercel",
 ];
 
 export const certifications = [

@@ -59,7 +59,7 @@ function CV({ onBack }) {
                   </p>
                   {p.highlights ? (
                     <ul>
-                      {p.highlights.map((h) => <li key={h}>{h}</li>)}
+                      {p.highlights.slice(0, 2).map((h) => <li key={h}>{h}</li>)}
                     </ul>
                   ) : (
                     <p>{p.description}</p>

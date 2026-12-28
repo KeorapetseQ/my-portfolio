@@ -639,7 +639,7 @@ h1, h2, h3 {
 .photo-frame {
   position: absolute;
   inset: 0;
-  border-radius: 200px 200px 28px 28px;
+  border-radius: 50%;
   padding: 10px;
 }
 
@@ -676,14 +676,14 @@ h1, h2, h3 {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 190px 190px 20px 20px;
+  border-radius: 50%;
   box-shadow: var(--shadow);
   animation: curtain 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
 }
 
 @keyframes curtain {
-  from { clip-path: inset(100% 0 0 0 round 190px 190px 20px 20px); }
-  to { clip-path: inset(0 0 0 0 round 190px 190px 20px 20px); }
+  from { clip-path: inset(100% 0 0 0 round 50%); }
+  to { clip-path: inset(0 0 0 0 round 50%); }
 }
 
 .photo-mask img {
