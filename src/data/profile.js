@@ -16,7 +16,7 @@ export const profile = {
   tagline:
     "I build useful products for real people — from AI-powered web apps to Java desktop systems — while learning the networks that power them.",
   summary:
-    "Computing student at Botho University and three-time Dean's Awardee who builds and ships full-stack web apps. Built Khanya, a live AI-powered course and bursary finder for Lesotho students, and Bokamoso, a study-squad app; built the backend of the team project The Academic Elite. Works across TypeScript, React, Next.js, Java and SQL, with a growing foundation in Cisco networking and Linux.",
+    "Computing student at Botho University and three-time Dean's Awardee who builds and ships full-stack web apps. Built and shipped Khanya, a live AI-powered course and bursary finder for Lesotho students, and Bokamoso, a live study-squad app; built the backend of the team project The Academic Elite. Works across TypeScript, React, Next.js, Java and SQL, with a growing foundation in Cisco networking and Linux.",
   email: "tlhohonolofatsok.qoane@gmail.com",
   website: "https://tlhohonolofatso-portfolio.vercel.app",
   github: "https://github.com/KeorapetseQ",
@@ -36,7 +36,7 @@ export const stats = [
   { value: "3×", label: "Dean's Awards" },
   { value: "8", label: "Certifications" },
   { value: "6+", label: "Projects built" },
-  { value: "2", label: "Live products" },
+  { value: "3", label: "Live products" },
 ];
 
 export const projects = [
@@ -85,7 +85,9 @@ export const projects = [
       "Installable PWA, tested with Vitest and Playwright end-to-end",
     ],
     technologies: ["Next.js 16", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "PostgreSQL", "Gemini API", "Web Push", "PWA", "Playwright"],
-    status: "Private",
+    github: "https://github.com/KeorapetseQ/bokamoso",
+    demo: "https://bokamoso-mu.vercel.app",
+    status: "Live",
   },
   {
     number: "04",
