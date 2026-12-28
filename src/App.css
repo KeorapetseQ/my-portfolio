@@ -1030,6 +1030,12 @@ h1, h2, h3 {
   line-height: 1.2;
 }
 
+.cert-issued {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
 .cert-category {
   font-size: 12px;
   color: var(--muted);

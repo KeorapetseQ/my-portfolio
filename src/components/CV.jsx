@@ -100,7 +100,7 @@ function CV({ onBack }) {
                 {certifications.map((c) => (
                   <li key={c.title}>
                     <strong>{c.title}</strong>
-                    <span>{c.organisation}</span>
+                    <span>{c.organisation}{c.issued && ` · ${c.issued}`}</span>
                   </li>
                 ))}
               </ul>

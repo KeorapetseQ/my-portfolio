@@ -38,6 +38,7 @@ function Achievements() {
               </div>
               <p className="project-subtitle">{cert.organisation}</p>
               <h3>{cert.title}</h3>
+              {cert.issued && <p className="cert-issued">Issued {cert.issued}</p>}
             </article>
           ))}
         </div>

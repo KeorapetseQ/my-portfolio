@@ -34,7 +34,7 @@ export const about = [
 
 export const stats = [
   { value: "3×", label: "Dean's Awards" },
-  { value: "7", label: "Certifications" },
+  { value: "8", label: "Certifications" },
   { value: "6+", label: "Projects built" },
   { value: "2", label: "Live products" },
 ];
@@ -164,6 +164,7 @@ export const marquee = [
 ];
 
 export const certifications = [
+  { organisation: "Cisco Networking Academy", title: "CCNA: Introduction to Networks", category: "Networking", issued: "Dec 2026" },
   { organisation: "Cisco", title: "Introduction to Modern AI", category: "Artificial Intelligence" },
   { organisation: "Cisco", title: "Exploring Networking with Cisco Packet Tracer", category: "Networking" },
   { organisation: "Cisco", title: "Introduction to Cybersecurity", category: "Cybersecurity" },

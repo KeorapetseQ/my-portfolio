@@ -59,9 +59,10 @@ const html = `<!doctype html>
   .contact span { display: block; font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; }
   .skill { margin-bottom: 5px; }
   .skill h3 { font-size: 9.4pt; }
-  .skill p { font-size: 8.6pt; }
+  .skill p { font-size: 8.2pt; line-height: 1.35; }
+  .side .item p { font-size: 8.6pt; }
   .certs { list-style: none; padding: 0; }
-  .certs li { margin-bottom: 4px; font-size: 8.6pt; line-height: 1.3; }
+  .certs li { margin-bottom: 3px; font-size: 8.2pt; line-height: 1.25; }
   .certs strong { color: #18181b; font-weight: 500; display: block; }
   .certs span { color: #71717a; font-size: 7.8pt; }
 </style></head>
@@ -117,7 +118,7 @@ const html = `<!doctype html>
     <h2>Certifications</h2>
     <ul class="certs">
       ${certifications
-        .map((c) => `<li><strong>${esc(c.title)}</strong><span>${esc(c.organisation)}</span></li>`)
+        .map((c) => `<li><strong>${esc(c.title)}</strong><span>${esc(c.organisation)}${c.issued ? ` · ${esc(c.issued)}` : ""}</span></li>`)
         .join("")}
     </ul>
   </aside>
